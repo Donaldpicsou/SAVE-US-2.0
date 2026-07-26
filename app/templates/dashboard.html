@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}Home · SAVE-US{% endblock %}
+
+{% block content %}
+  <!-- Home is a live dashboard preview, not a duplicate of the full alert feed. -->
+  <section class="dashboard-head dashboard-live-heading">
+    <div><p class="eyebrow">{{ current_user.country }} · {{ current_user.primary_region }}</p><h1>Welcome back,<br>{{ current_user.display_name or "community member" }}</h1><p>Your latest alerts are selected from the coverage and categories you chose.</p></div>
+    <a class="button emergency" href="{{ url_for('main.alerts') }}">View all alerts</a>
+  </section>
+
+  <!-- A maximum of three live, preference-targeted cards provides a fast home overview. -->
+  <div class="dashboard-grid dashboard-live-grid">
+    <section class="dashboard-alert-preview" aria-label="Latest targeted alerts">
+      <div class="dashboard-section-heading"><div><p class="eyebrow">Latest alerts</p><h2>What needs attention</h2></div><span>{{ alert_count }} active</span></div>
+      <div class="dashboard-alert-list">
+        {% for alert in recent_alerts %}
+          <article class="dashboard-alert-card {{ alert.type_value }}">
+            <!-- Dashboard preview follows the exact same protected-photo rule as the full feed. -->
+            <div class="dashboard-alert-avatar">{% if alert.photo_url %}<img src="{{ alert.photo_url }}" alt="Photo of {{ alert.title }}">{% else %}<span aria-hidden="true">{{ alert.initials }}</span>{% endif %}</div>
+            <div><div class="dashboard-alert-top"><p class="critical-label">{{ alert.type }}</p><span class="status-chip">Published</span></div><h3>{{ alert.title }}</h3><p>{{ alert.summary }}</p><p class="alert-meta">{{ alert.coverage_label }}</p>{% if alert.expires_label %}<p class="alert-meta alert-expiry">◷ {{ alert.expires_label }}</p>{% else %}<p class="alert-meta">◷ {{ alert.published_label }} · ⌖ {{ alert.location }}</p>{% endif %}<a href="{{ url_for('main.alert_detail', alert_id=alert.id) }}">View alert →</a></div>
+          </article>
+        {% else %}
+          <!-- Empty dashboard state reflects actual alert eligibility rather than static demo cards. -->
+          <article class="dashboard-empty-state"><span>✓</span><h2>No active alerts for you</h2><p>We will show published alerts matching your country, coverage, and alert preferences here.</p><a href="{{ url_for('main.settings') }}">Manage coverage</a></article>
+        {% endfor %}
+      </div>
+      {% if recent_alerts %}<a class="dashboard-view-all" href="{{ url_for('main.alerts') }}">View all {{ alert_count }} targeted alerts →</a>{% endif %}
+    </section>
+
+    <!-- Context panels explain the real targeting rules behind the dashboard preview. -->
+    <aside class="dashboard-side"><article class="side-card dashboard-count-card"><h3>◉ Active alerts</h3><strong>{{ alert_count }}</strong><p>Published alerts currently matching your preferences.</p></article><article class="side-card"><h3>⌖ Your coverage</h3><p>{{ current_user.country }}</p><ul class="coverage-region-list">{% for region in coverage_regions %}<li>{{ region }}{{ " · Primary region" if region == current_user.primary_region else " · Following" }}</li>{% endfor %}</ul><a class="button secondary full-width" href="{{ url_for('main.settings') }}">Manage coverage</a></article></aside>
+  </div>
+{% endblock %}

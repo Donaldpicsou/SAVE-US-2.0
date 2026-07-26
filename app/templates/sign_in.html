@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Sign in · SAVE-US{% endblock %}
+
+{% block content %}
+  <!-- Simulated phone sign-in; real SMS delivery is a post-hackathon integration. -->
+  <section class="auth-page">
+    <article class="auth-card">
+      <img src="{{ url_for('static', filename='images/save-us-logo.png') }}" alt="SAVE-US logo">
+      <p class="eyebrow">Secure community access</p>
+      <h1>Welcome to SAVE-US</h1>
+      <p class="lead">Sign in with a CEMAC phone number to access emergency alerts for your country and regions.</p>
+      {% if error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
+      <!-- Country and national number are recomposed server-side into one normalised E.164 value. -->
+      <form method="post" class="auth-form">
+        <label for="phone-number">CEMAC phone number<span class="phone-entry-row"><select id="phone-country-code" name="phone_country_code" aria-label="Country calling code" data-phone-country>{% for country in phone_countries %}<option value="{{ country.code }}" data-example="{{ country.example }}" {{ 'selected' if selected_country_code == country.code else '' }}>(+{{ country.code }}) {{ country.flag }}</option>{% endfor %}</select><input id="phone-number" name="phone_number" type="tel" value="{{ phone_number }}" placeholder="612 345 678" pattern="[+0-9\s-]+" title="Enter your national number. A full international CEMAC number may also be pasted." inputmode="tel" autocomplete="tel-national" data-phone-national required></span><small class="form-field-note">Choose the calling code, then enter the national number without it. You may also paste a full international CEMAC number.</small></label>
+        <button class="button emergency" type="submit">Send verification code</button>
+      </form>
+      <p class="demo-note"><strong>Hackathon demo:</strong> select <em>(+237) 🇨🇲</em>, enter <code>612 345 678</code>, then use code <code>{{ demo_otp_code }}</code>.</p>
+      <p class="auth-secondary-note">New numbers create a SAVE-US account after verification.</p>
+    </article>
+  </section>
+{% endblock %}
