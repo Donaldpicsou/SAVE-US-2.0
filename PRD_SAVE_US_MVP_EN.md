@@ -1,8 +1,8 @@
-# SAVE-US — Hackathon MVP PRD
+# SAVE-US 2.0 — Product PRD
 
 **Product:** SAVE-US, CEMAC Emergency Network  
-**Version:** OpenAI Build Week Hackathon MVP  
-**Date:** July 21, 2026
+**Version:** 2.0 — Verified blood-donation requests
+**Date:** August 14, 2026
 **MVP interface language:** English only  
 **Demo market:** Cameroon; architecture and country picker ready for all six CEMAC countries  
 **Devpost target:** *Apps for your life*
@@ -11,11 +11,11 @@
 
 ## 1. Executive summary
 
-SAVE-US is a community-led emergency alert and verification platform for the CEMAC region. Verified citizens can report missing persons, suspected abductions, and serious road accidents. Verified medical institutions are the role planned for the future unidentified, amnesiac, or unconscious-patient journey.
+SAVE-US is a community-led emergency alert and verification platform for the CEMAC region. Verified citizens can report missing persons, suspected abductions, and serious road accidents. A family may also initiate a private request for blood-donation support, which can only be published after confirmation by a verified hospital or blood-transfusion service. Verified medical institutions remain the role planned for the future unidentified, amnesiac, or unconscious-patient journey.
 
 AI agents structure reports, identify missing or inconsistent information, detect possible duplicates, assess fraud risk, and generate a shareable alert sheet. Alerts are targeted by country, region, and user preferences so that critical information travels quickly without overwhelming people with irrelevant notifications.
 
-The MVP primarily demonstrates a missing-person journey in Cameroon while also including suspected-abduction and road-accident journeys, human moderation, restricted administration, and safe public sharing. The dedicated unknown-hospital-patient journey remains deferred until after the hackathon.
+The product demonstrates missing-person, suspected-abduction, road-accident, and verified blood-donation-request journeys, together with human moderation, restricted administration, and safe public sharing. The dedicated unknown-hospital-patient journey remains deferred.
 
 ## 2. Problem and value proposition
 
@@ -30,7 +30,8 @@ Critical information often arrives late, is fragmented, and lacks a consistent v
 3. Publish an alert when it satisfies the confidence and safety rules.
 4. Target subscribers in the relevant country and region according to their preferences.
 5. Generate an English printable/PDF alert sheet and share links.
-6. Demonstrate the three operational journeys (missing person, suspected abduction, and road accident); keep the unknown-hospital-patient journey as an explicitly deferred evolution.
+6. Demonstrate the three original operational journeys (missing person, suspected abduction, and road accident); keep the unknown-hospital-patient journey as an explicitly deferred evolution.
+7. Let a family or institution prepare a blood-donation request that is never distributed publicly until a verified hospital or blood-transfusion service has confirmed it.
 
 ### Demo success metrics
 
@@ -38,6 +39,7 @@ Critical information often arrives late, is fragmented, and lacks a consistent v
 - AI explains the result without exposing internal reasoning: status, missing fields, potential duplicate, and blocking reasons.
 - At least one demo recipient receives the alert in the feed and through a simulated email.
 - WhatsApp sharing and the public link automatically include “Source: SAVE-US”.
+- A verified blood-donation request reaches eligible opted-in recipients with clear collection-centre instructions and no patient-identifying medical data.
 
 ## 4. Scope
 
@@ -54,6 +56,7 @@ Critical information often arrives late, is fragmented, and lacks a consistent v
 - Alert status, false-alert/error reporting, and reporter-initiated withdrawal with a reason.
 - Demo email and in-app notification centre.
 - Prominent emergency-services disclaimer.
+- Private blood-donation requests, mandatory institutional verification before publication, short-lived targeted alerts, and institution-led closure.
 
 ### Not included in the MVP
 
@@ -64,14 +67,17 @@ Critical information often arrives late, is fragmented, and lacks a consistent v
 - “Verified by authorities” badge, public comments, or an internal social network.
 - Real hospital publication without prior manual institutional verification.
 - Dedicated unknown-hospital-patient reporting and publication, including hospital renewal.
+- Medical eligibility assessment, blood compatibility assessment, or blood availability guarantees by SAVE-US or its AI.
+- Public donor registry, named donor-to-patient matching, payment, remuneration, brokerage, or negotiation for blood donation.
 
 ## 5. Users and permissions
 
 | Role | MVP permissions |
 |---|---|
 | Citizen / subscriber | View alerts, manage alert preferences, mark “seen”, share, and report an error. |
-| Reporter | A citizen with a verified phone number; creates missing-person, abduction, and road-accident reports. |
-| Hospital representative | Institution manually verified through documentation; role ready for the future unidentified-patient journey. |
+| Reporter | A citizen with a verified phone number; creates missing-person, abduction, and road-accident reports, or initiates a private blood-donation request. |
+| Hospital representative | Institution manually verified through documentation; confirms institution-associated blood-donation requests and remains ready for the future unidentified-patient journey. |
+| Blood service representative | Verified blood-transfusion centre or blood-bank representative; publishes, updates, and closes verified blood-donation requests. |
 | Moderator | Reviews high-risk reports, duplicates, and removal requests; decides on publication or suspension. |
 | Administrator | Verifies hospitals, manages moderators, and manages rules. |
 
@@ -85,6 +91,7 @@ One person can be both a citizen and a reporter. Viewing and receiving alerts re
 | Suspected abduction | Verified phone user | Location, date/time, description; photo is optional and validated when provided | Entire country | 30 days |
 | Unknown hospital patient | Verified hospital | Age range, sex, distinguishing mark, hospital, service contact; photo when possible | Entire country | Deferred after the hackathon: 3 days; renewable by hospital |
 | Serious road accident | Verified phone user | GPS location; photo/video, victim count, and immediate need are optional | Accident region or geographic radius | 24 hours by default; manual closure allowed |
+| Verified blood-donation request | Verified hospital or blood-transfusion service; a family request requires institutional confirmation | Verified institution, approximate area, collection point, public need, approved component/blood group when appropriate, deadline, official instructions | Region by default; country-wide only when institutionally justified; opted-in recipients only | 12 hours by default; 24 hours maximum; institution-led closure allowed |
 
 The 24-hour road-accident expiration is an MVP scoping decision because no duration was specified. It must be validated with future emergency-service partners.
 
@@ -97,7 +104,8 @@ Recipient selection rules:
 1. The alert’s country must match the recipient’s selected country.
 2. For missing persons and accidents, the recipient must follow the affected region, or be within the defined radius when one exists.
 3. For abductions, every in-country user who enabled that category is eligible. The unknown-hospital-patient rule is reserved for the deferred journey.
-4. An explicit opt-out always overrides other conditions.
+4. For verified blood-donation requests, the recipient must enable the category and be in the institution-approved region or country-wide audience.
+5. An explicit opt-out always overrides other conditions.
 
 ## 8. AI workflow and publication decision
 
@@ -110,11 +118,12 @@ The assistant guides the reporter, asks for the required information, converts a
 - Completeness and consistency checks: age, dates, country/region, and contact formats.
 - Active-alert duplicate search based on name, age, photo, and last known location.
 - Accident photo/video moderation: graphic or disturbing content is rejected with a simple explanation.
+- Blood-donation request checks: extract only public-safe institutional information, detect duplicate or contradictory requests, require a verified issuing institution, and flag payment requests or excessive medical data.
 - Two independent scores:
   - **Confidence score:** quality and consistency of a report. Automatic publication is possible at **80/100 or above**, subject to all safety rules.
   - **Fraud-risk score:** likelihood that a report is deceptive. At **80/100 or above**, publication is automatically blocked and the case is routed to a moderator.
 
-AI never contacts an authority and never claims to verify facts. Blocked cases, possible duplicates, and sensitive alerts are visible in the moderator queue. A suspected abduction with a confidence score of at least 80 may be published immediately country-wide, while still being queued for post-publication moderation.
+AI never contacts an authority and never claims to verify facts. It never determines medical urgency, donor eligibility, blood compatibility, or actual blood availability. Blocked cases, possible duplicates, and sensitive alerts are visible in the moderator queue. A suspected abduction with a confidence score of at least 80 may be published immediately country-wide, while still being queued for post-publication moderation.
 
 ## 9. Primary demo journey
 
@@ -138,6 +147,7 @@ AI never contacts an authority and never claims to verify facts. Blocked cases, 
 9. Moderator queue: blocked and high-risk items.
 10. Settings: primary country/region, followed regions, categories, and contribution reminder.
 11. Administration: private hospital verification, moderator-access requests and management, safety rules, audit log, private operational notifications, and an aggregate dashboard restricted to administrators.
+12. Blood-donation request: private request, institution confirmation or reasoned refusal, safe public detail, and institution-led closure.
 
 ## 11. Safety, privacy, and responsible use
 
@@ -147,6 +157,9 @@ AI never contacts an authority and never claims to verify facts. Blocked cases, 
 - For minors and unknown patients, expose only what is necessary for identification; use a photo only when publication is justified.
 - Missing-person and abduction identification photos require explicit reporter authorisation before appearing in a sheet, PDF, or secure share page. SAVE-US uses a resized metadata-free derivative, never the original upload; authorisation can be withdrawn while the report is a draft.
 - Road-accident media remains excluded from external sharing by default, even after its private moderation workflow. Unknown-patient media remains deferred and private by default.
+- Never publish a patient’s name, photo, diagnosis, medical record, room, or family contact in a blood-donation request. Only verified institutional contact and collection instructions may be public.
+- Display that the collection service alone determines donor eligibility, screening, compatibility, and whether a donation can be used. SAVE-US does not promise availability or acceptance.
+- Prohibit remuneration, payment requests, or private donor-patient matching. Blood-donation requests expire quickly and must be closed by the verified institution when the need is covered or cancelled.
 - Disable public comments. Users can share, mark an alert as seen, and report an error with evidence.
 - Require a reason before withdrawal. Keep a non-public audit log containing author, dates, scores, decision, and justification.
 
@@ -164,10 +177,13 @@ AI never contacts an authority and never claims to verify facts. Blocked cases, 
 | ReportAction | withdrawal, found, correction, false-alert report, and moderation decisions; private reason |
 | HospitalVerificationRequest | private institution request, reviewer, decision, and reason |
 | ModeratorAccessRequest | private applicant reason, status, reviewer, decision, and reason |
+| BloodDonationRequest | verified institution, requester, country, region, approximate area, collection point, public need, approved component/blood group, deadline, status, public instructions, closure reason, and audit dates |
+| BloodDonationIntent | optional, minimal, non-public expression of intent; it does not establish donor registration or eligibility |
+| BloodDonationRequestAction | institutional verification, publication, update, closure, expiry, and private reason |
 | Notification | private recipient item; operational items reference only the authorised administrative request |
 | SafetyRule / AdministrationAuditEntry | bounded threshold, actor, action, prior/new value, immutable reason, and authorised request reference |
 
-Alert statuses: `draft`, `ai_review`, `needs_moderation`, `published`, `rejected`, `reported_found`, `withdrawn`, `expired`.
+Alert statuses: `draft`, `awaiting_institution_confirmation`, `ai_review`, `needs_moderation`, `published`, `rejected`, `reported_found`, `withdrawn`, `closed`, `expired`.
 
 ## 13. Recommended architecture
 
@@ -244,6 +260,10 @@ The supplied logo is the visual authority. The interface should convey protectio
 - An alert can be reported, withdrawn with a reason, marked “found”, and expired according to its category.
 - Sensitive administration actions require a reason, are audited, and remain administrator-only.
 - Administrators receive private in-app notifications for pending hospital-verification and moderator-access requests; the workspace and navigation show only aggregate pending counts and clear them once the underlying request is decided.
+- A citizen-initiated blood-donation request cannot be publicly distributed without confirmation by a verified hospital or blood-transfusion service.
+- A published blood-donation request exposes no patient-identifying or medical data, reaches only eligible opted-in recipients, and expires within 24 hours.
+- Only a verified institution may publish, update, or close a blood-donation request. A donation-intent action is not a medical registration or an eligibility guarantee.
+- AI blocks or routes to moderation any blood-donation request containing payment, personal family contact, or excessive medical data.
 
 ## 17. Post-hackathon roadmap
 
@@ -253,4 +273,5 @@ The supplied logo is the visual authority. The interface should convey protectio
 - Mapping, geographic radii, and hospital/authority integrations.
 - Authority verification and official badge.
 - Complete unknown-hospital-patient journey: verified-hospital-only report, review, country-wide publication, expiry, and renewal.
+- Formal agreements with national blood-transfusion services, service-level procedures, and country-specific legal and medical review before live rollout.
 - Data-retention policy, institutional agreements, and local legal review in every CEMAC country.

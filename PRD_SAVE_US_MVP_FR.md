@@ -1,19 +1,19 @@
-# SAVE-US — PRD MVP Hackathon
+# SAVE-US 2.0 — PRD Produit
 
 **Produit :** SAVE-US, CEMAC Emergency Network  
-**Version :** MVP Hackathon — OpenAI Build Week  
-**Date :** 21 juillet 2026
+**Version :** 2.0 — Demandes de dons de sang vérifiées
+**Date :** 14 août 2026
 **Langue de l’interface MVP :** anglais uniquement  
 **Marché de démonstration :** Cameroun ; architecture et sélecteur prêts pour les 6 pays CEMAC  
 **Cible Devpost :** *Apps for your life*
 
 ## 1. Résumé
 
-SAVE-US est une plateforme communautaire d’alerte et de vérification d’urgence pour la CEMAC. Elle permet aux citoyens vérifiés de déclarer des disparitions, des enlèvements présumés et des accidents routiers graves. Les établissements médicaux vérifiés constituent le rôle prévu pour le futur parcours de personne inconnue, amnésique ou inconsciente prise en charge.
+SAVE-US est une plateforme communautaire d’alerte et de vérification d’urgence pour la CEMAC. Elle permet aux citoyens vérifiés de déclarer des disparitions, des enlèvements présumés et des accidents routiers graves. Une famille peut aussi initier une demande privée de mobilisation pour un don de sang ; elle ne peut être diffusée qu’après confirmation par un hôpital ou un service de transfusion vérifié. Les établissements médicaux vérifiés constituent toujours le rôle prévu pour le futur parcours de personne inconnue, amnésique ou inconsciente prise en charge.
 
 Les agents IA structurent les déclarations, détectent les informations manquantes et les doublons, évaluent le risque de fraude et produisent une fiche d’alerte partageable. La diffusion est géociblée par pays, région et préférences d’alerte afin de diffuser vite sans noyer les utilisateurs sous des notifications non pertinentes.
 
-Le MVP démontre surtout un parcours de disparition au Cameroun, tout en incluant les parcours d’enlèvement présumé et d’accident routier, la modération humaine, l’administration restreinte et le partage public sûr. Le parcours dédié de patient hospitalier inconnu reste différé après le hackathon.
+Le produit démontre les parcours de disparition, d’enlèvement présumé, d’accident routier et de demande de don de sang vérifiée, avec modération humaine, administration restreinte et partage public sûr. Le parcours dédié de patient hospitalier inconnu reste différé.
 
 ## 2. Problème et proposition de valeur
 
@@ -28,7 +28,8 @@ Les informations critiques circulent souvent tardivement, de manière dispersée
 3. Publier une alerte si elle respecte les règles de sécurité et de confiance.
 4. Cibler les abonnés du même pays et de la région concernée, selon leurs réglages.
 5. Générer une fiche d’alerte en anglais, imprimable/PDF et partageable.
-6. Démontrer les trois parcours opérationnels (disparition, enlèvement présumé et accident routier) ; conserver le patient hospitalier inconnu comme évolution explicitement différée.
+6. Démontrer les trois parcours opérationnels initiaux (disparition, enlèvement présumé et accident routier) ; conserver le patient hospitalier inconnu comme évolution explicitement différée.
+7. Permettre à une famille ou un établissement de préparer une demande de don de sang qui ne devient publique qu’après confirmation par un hôpital ou un service de transfusion vérifié.
 
 ### Indicateurs de succès de la démo
 
@@ -36,6 +37,7 @@ Les informations critiques circulent souvent tardivement, de manière dispersée
 - L’IA explique sa décision sans révéler de raisonnement interne : statut, champs manquants, doublon potentiel et motifs de blocage.
 - Au moins un destinataire de démonstration reçoit l’alerte dans le flux et dans un e-mail simulé.
 - Le partage WhatsApp et le lien public portent automatiquement la mention « Source: SAVE-US ».
+- Une demande de don de sang vérifiée atteint les abonnés volontaires éligibles avec les consignes du centre de collecte, sans donnée médicale identifiante du patient.
 
 ## 4. Périmètre
 
@@ -52,6 +54,7 @@ Les informations critiques circulent souvent tardivement, de manière dispersée
 - Statuts d’alerte, signalement d’erreur/fausse alerte et retrait motivé par le déclarant.
 - E-mail de démo et centre de notifications in-app.
 - Bannière de non-substitution aux services d’urgence.
+- Demandes privées de dons de sang, vérification institutionnelle obligatoire avant publication, alertes ciblées de courte durée et clôture par l’établissement.
 
 ### Hors périmètre du MVP
 
@@ -62,14 +65,17 @@ Les informations critiques circulent souvent tardivement, de manière dispersée
 - Badge « validé par les autorités », commentaires publics, réseau social interne.
 - Publication hospitalière réelle sans vérification manuelle préalable.
 - Formulaire et publication dédiés de patient hospitalier inconnu, y compris son renouvellement par l’hôpital.
+- Évaluation de l’aptitude médicale d’un donneur, de la compatibilité sanguine ou de la disponibilité de sang par SAVE-US ou son IA.
+- Registre public de donneurs, mise en relation nominative donneur-patient, paiement, rémunération, courtage ou négociation autour du don de sang.
 
 ## 5. Utilisateurs et droits
 
 | Rôle | Capacités MVP |
 |---|---|
 | Citizen / subscriber | Consulte, règle ses alertes, marque « seen », partage, signale une erreur. |
-| Reporter | Citoyen avec téléphone vérifié ; crée une disparition, un enlèvement ou un accident. |
-| Hospital representative | Compte institutionnel vérifié manuellement et par document ; rôle prêt pour le futur parcours de patient inconnu. |
+| Reporter | Citoyen avec téléphone vérifié ; crée une disparition, un enlèvement ou un accident, ou initie une demande privée de don de sang. |
+| Hospital representative | Compte institutionnel vérifié manuellement et par document ; confirme les demandes de dons de sang associées à son établissement et reste prêt pour le futur parcours de patient inconnu. |
+| Blood service representative | Représentant vérifié d’un centre de transfusion ou d’une banque de sang ; publie, met à jour et clôt les demandes de dons de sang vérifiées. |
 | Moderator | Consulte les alertes à risque, doublons et demandes de retrait ; décide publication/suspension. |
 | Administrator | Vérifie les hôpitaux, gère les modérateurs et les règles. |
 
@@ -83,6 +89,7 @@ Un même utilisateur peut être à la fois citoyen et déclarant. Les alertes re
 | Suspected abduction | Téléphone vérifié | Photo, lieu, date/heure, description | Tout le pays | 30 jours |
 | Unknown hospital patient | Hôpital vérifié | Tranche d’âge, sexe, signe distinctif, hôpital, contact du service ; photo si possible | Tout le pays | Prévu après le hackathon : 3 jours, renouvelable par l’hôpital |
 | Serious road accident | Téléphone vérifié | Position GPS ; photo/vidéo, victimes et besoin immédiat facultatifs | Région de l’accident ou rayon géographique | 24 h par défaut, clôture manuelle possible |
+| Verified blood donation request | Hôpital ou service de transfusion vérifié ; une demande familiale exige une confirmation institutionnelle | Établissement vérifié, zone approximative, point de collecte, besoin public, composant/groupe autorisé si approprié, échéance, consignes officielles | Région par défaut ; tout le pays seulement si justifié par l’établissement ; abonnés volontaires uniquement | 12 h par défaut, 24 h maximum, clôture institutionnelle possible |
 
 L’expiration de 24 heures pour les accidents routiers est une décision de cadrage MVP, faute de durée fournie ; elle devra être validée avec les futurs partenaires de secours.
 
@@ -95,7 +102,8 @@ Règles de sélection d’un destinataire :
 1. Le pays de l’alerte doit correspondre au pays choisi par le destinataire.
 2. Pour une disparition ou un accident, le destinataire doit suivre la région concernée (ou être dans le rayon, lorsque celui-ci existe).
 3. Pour un enlèvement, tout utilisateur du pays ayant activé la catégorie est éligible. La règle patient inconnu est réservée au parcours différé.
-4. Une préférence explicite de désactivation prévaut toujours.
+4. Pour une demande de don de sang vérifiée, le destinataire doit avoir activé la catégorie et appartenir à l’audience régionale ou nationale autorisée par l’établissement.
+5. Une préférence explicite de désactivation prévaut toujours.
 
 ## 8. Workflow IA et décision de publication
 
@@ -108,11 +116,12 @@ L’assistant guide le déclarant, pose les questions nécessaires, transforme s
 - Vérification de complétude et cohérence (âge, dates, pays/région, format des contacts).
 - Recherche de doublons dans les alertes actives à partir du nom, de l’âge, de la photo et du dernier lieu connu.
 - Modération des images/vidéos d’accident : contenu graphique ou choquant refusé avec une explication simple.
+- Contrôles de demande de don de sang : extraction des seules informations institutionnelles publiques sûres, détection de demandes dupliquées ou contradictoires, exigence d’un établissement émetteur vérifié et signalement d’une demande de paiement ou de données médicales excessives.
 - Calcul de deux scores indépendants :
   - **Confidence score** : qualité et cohérence du signalement ; publication automatique possible à partir de **80/100**, sous réserve des règles de sécurité.
   - **Fraud-risk score** : probabilité qu’un signalement soit trompeur ; à partir de **80/100**, blocage automatique de la publication et envoi au modérateur.
 
-L’IA ne contacte jamais une autorité et ne prétend jamais confirmer un fait. Les cas bloqués, les doublons et les alertes sensibles sont visibles dans la file des modérateurs. Une alerte d’enlèvement ayant un confidence score supérieur ou égal à 80 peut être publiée immédiatement dans le pays, tout en étant mise dans cette file pour revue a posteriori.
+L’IA ne contacte jamais une autorité et ne prétend jamais confirmer un fait. Elle ne détermine jamais l’urgence médicale, l’aptitude au don, la compatibilité sanguine ou la disponibilité réelle de sang. Les cas bloqués, les doublons et les alertes sensibles sont visibles dans la file des modérateurs. Une alerte d’enlèvement ayant un confidence score supérieur ou égal à 80 peut être publiée immédiatement dans le pays, tout en étant mise dans cette file pour revue a posteriori.
 
 ## 9. Parcours de démonstration principal
 
@@ -136,6 +145,7 @@ L’IA ne contacte jamais une autorité et ne prétend jamais confirmer un fait.
 9. Moderator queue : éléments bloqués ou à risque.
 10. Settings : pays/région principale, régions suivies, catégories et rappel de contribution.
 11. Administration : vérifications hospitalières privées, demandes et gestion des accès modérateur, règles de sûreté, journal d’audit, notifications opérationnelles privées et tableau de bord agrégé réservés aux administrateurs.
+12. Demande de don de sang : demande privée, confirmation ou refus motivé de l’établissement, détail public sûr et clôture par l’établissement.
 
 ## 11. Protection, sûreté et vie privée
 
@@ -145,6 +155,9 @@ L’IA ne contacte jamais une autorité et ne prétend jamais confirmer un fait.
 - Pour les mineurs et les patients inconnus, limiter les informations à celles indispensables à l’identification ; utiliser une photo uniquement lorsque sa publication est justifiée.
 - Les photos d’identification de disparition et d’enlèvement exigent une autorisation explicite du déclarant avant d’apparaître dans une fiche, un PDF ou une page de partage sécurisée. SAVE-US utilise un dérivé redimensionné sans métadonnées, jamais le fichier original ; l’autorisation peut être retirée tant que le rapport est un brouillon.
 - Les médias d’accident routier restent exclus du partage externe par défaut, même après leur workflow de modération privé. Les médias de patients inconnus restent différés et privés par défaut.
+- Ne jamais publier le nom, la photo, le diagnostic, le dossier médical, la chambre ou le contact familial du patient dans une demande de don de sang. Seuls le contact institutionnel vérifié et les consignes de collecte peuvent être publics.
+- Afficher que seul le service de collecte décide de l’aptitude du donneur, du dépistage, de la compatibilité et de l’utilisation possible du don. SAVE-US ne promet ni disponibilité ni acceptation.
+- Interdire toute rémunération, demande de paiement ou mise en relation privée donneur-patient. Les demandes de dons de sang expirent rapidement et doivent être clôturées par l’établissement vérifié lorsque le besoin est couvert ou annulé.
 - Désactiver les commentaires publics. Les utilisateurs peuvent partager, marquer une alerte vue et signaler une erreur avec justificatif.
 - Exiger un motif pour tout retrait. Conserver un journal d’audit non public : auteur, dates, score, décision et justification.
 
@@ -162,10 +175,13 @@ L’IA ne contacte jamais une autorité et ne prétend jamais confirmer un fait.
 | ReportAction | retrait, « found », correction, fausse alerte et décisions de modération ; justification privée |
 | HospitalVerificationRequest | demande institutionnelle privée, décideur, décision et motif |
 | ModeratorAccessRequest | motif privé du demandeur, statut, décideur, décision et motif |
+| BloodDonationRequest | établissement vérifié, demandeur, pays, région, zone approximative, point de collecte, besoin public, composant/groupe autorisé, échéance, statut, consignes publiques, motif de clôture et dates d’audit |
+| BloodDonationIntent | manifestation d’intention facultative, minimale et non publique ; ne vaut ni inscription comme donneur ni aptitude médicale |
+| BloodDonationRequestAction | vérification institutionnelle, publication, mise à jour, clôture, expiration et motif privé |
 | Notification | élément privé pour son destinataire ; les éléments opérationnels ne référencent que la demande administrative autorisée |
 | SafetyRule / AdministrationAuditEntry | seuil borné, auteur, action, ancienne/nouvelle valeur, motif immuable et référence de demande autorisée |
 
-Statuts d’alerte : `draft`, `ai_review`, `needs_moderation`, `published`, `rejected`, `reported_found`, `withdrawn`, `expired`.
+Statuts d’alerte : `draft`, `awaiting_institution_confirmation`, `ai_review`, `needs_moderation`, `published`, `rejected`, `reported_found`, `withdrawn`, `closed`, `expired`.
 
 ## 13. Architecture recommandée
 
@@ -242,6 +258,10 @@ Le logo fourni est l’autorité visuelle. L’interface doit évoquer protectio
 - Une alerte peut être signalée, retirée avec motif, marquée « found » et expirer selon sa catégorie.
 - Les actions administratives sensibles nécessitent un motif, sont auditées et restent réservées aux administrateurs.
 - Les administrateurs reçoivent des notifications in-app privées pour les vérifications hospitalières et demandes d’accès modérateur en attente ; l’espace de travail et la navigation n’affichent que des compteurs agrégés, retirés dès qu’une décision est enregistrée.
+- Une demande de don de sang initiée par un citoyen ne peut pas être diffusée publiquement sans confirmation par un hôpital ou un service de transfusion vérifié.
+- Une demande de don de sang publiée n’expose aucune donnée médicale ou identifiante du patient, atteint uniquement les abonnés volontaires éligibles et expire au plus tard après 24 h.
+- Seul un établissement vérifié peut publier, modifier ou clôturer une demande de don de sang. Une intention de don ne vaut ni inscription médicale ni garantie d’éligibilité.
+- L’IA bloque ou envoie en modération toute demande de don de sang contenant un paiement, un contact familial personnel ou des données médicales excessives.
 
 ## 17. Évolutions après le hackathon
 
@@ -251,4 +271,5 @@ Le logo fourni est l’autorité visuelle. L’interface doit évoquer protectio
 - Cartographie, rayons géographiques et intégrations hôpitaux/autorités.
 - Vérification d’autorités et badge officiel.
 - Parcours complet de patient hospitalier inconnu : formulaire réservé à l’hôpital vérifié, revue, publication nationale, expiration et renouvellement.
+- Accords formels avec les services nationaux de transfusion, procédures de service et revue juridique et médicale propre à chaque pays avant un déploiement réel.
 - Politique de conservation des données, accords institutionnels et revue juridique locale pour chaque pays CEMAC.
